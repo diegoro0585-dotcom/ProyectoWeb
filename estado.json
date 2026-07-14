@@ -1,0 +1,7 @@
+{
+  "consolas": [
+    { "id": 1, "estado": "libre", "cliente": "Nadie" },
+    { "id": 2, "estado": "ocupada", "cliente": "Juan Pérez" },
+    { "id": 3, "estado": "ocupada", "cliente": "Maria G." }
+  ]
+}

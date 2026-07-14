@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Time | Futuro Digital</title>
+    <style>
+        :root { --neon-blue: #00f2ff; --bg-dark: rgba(10, 11, 16, 0.85); --panel-wood: rgba(26, 27, 32, 0.9); }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', sans-serif; 
+            color: white;
+            /* Aquí cargamos tu fondo */
+            background-image: url('fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header { padding: 2rem; text-align: center; background: rgba(0,0,0,0.5); }
+        .logo { width: 200px; margin-bottom: 10px; } /* Ajusta el tamaño aquí */
+        
+        .container { 
+            max-width: 800px; margin: 2rem auto; padding: 2rem; 
+            background: var(--panel-wood); 
+            border-radius: 15px; 
+            border-left: 5px solid var(--neon-blue);
+            backdrop-filter: blur(10px); /* Efecto cristal futurista */
+        }
+
+        h1 { color: var(--neon-blue); text-transform: uppercase; margin: 0; }
+        .status-box, .price-grid { margin-top: 2rem; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+        .card { background: #1a1b20; padding: 1.5rem; border-radius: 10px; width: 150px; border: 1px solid #444; }
+        .btn { padding: 15px 30px; background: var(--neon-blue); color: black; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; margin-top: 1rem; width: 100%; }
+
+.tarjeta.libre { border-left: 5px solid green; }
+.tarjeta.ocupada { border-left: 5px solid red; }
+
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo Game Time" class="logo">
+        <h1>Game Time</h1>
+    </header>
+    
+    <div class="container">
+        <h2>Estado de Consolas</h2>
+        <div class="status-box">
+            <div>Consola 1: <span style="color: lime;">DISPONIBLE</span></div>
+            <div>Consola 2: <span style="color: red;">OCUPADA</span></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Tarifas</h2>
+        <div class="price-grid">
+            <div class="card"><p>1 Hora</p><div style="color: var(--neon-blue);">$5.000</div></div>
+            <div class="card"><p>30 Min</p><div style="color: var(--neon-blue);">$3.000</div></div>
+        </div>
+        <button class="btn" onclick="window.open('https://wa.me/TUNUMERO', '_blank')">RESERVAR POR WHATSAPP</button>
+    </div>
+
+<script>
+  fetch('estado.json')
+    .then(response => response.json())
+    .then(data => {
+      data.consolas.forEach(c => {
+        // Buscamos el elemento en tu HTML (asegúrate de que tengan un ID como 'consola-1')
+        const el = document.getElementById('consola-' + c.id);
+        if (el) {
+          el.className = 'tarjeta ' + c.estado; // Esto le da el color: verde si es libre, rojo si es ocupada
+          el.querySelector('.nombre-cliente').innerText = c.cliente;
+        }
+      });
+    });
+</script>
+
+</body>
+</html>
